@@ -7,3 +7,5 @@ const port = 6767;
 app.listen(port, ()=>{
     console.log(`Escuchando en el puerto ${port}`);
 });
+
+export default app;
