@@ -6,7 +6,7 @@ import { Router } from "express"
 
 const router = Router();
 
-//Harcodeo de horas del dia antes de conectar la DB
+//Harcodeo de horas del dia antes de conectar la DB.
 const horasDelDia = [
   { id: 1, nombre: "Mañana", valence_mod: 0.10, bpm_mod: 5, hora_inicio: 6, hora_fin: 11 },
   { id: 2, nombre: "Tarde", valence_mod: 0.05, bpm_mod: 10, hora_inicio: 12, hora_fin: 18 },
