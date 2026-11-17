@@ -1,6 +1,5 @@
 /*
 Módulo que define las rutas para el manejo de actividades en Moodsic.
-
 */
 
 import { Router } from "express"
