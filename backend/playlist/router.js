@@ -11,4 +11,10 @@ router.get("/", (req, res) => {
     res.json({ message: "No hay playlist disponibles"})
 })
 
+router.post("/", (req, res) => {
+  res.json({
+    message: `${req.body} fue creado exitosamente!`
+  })
+})
+
 export default router;
