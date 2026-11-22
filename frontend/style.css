@@ -1,0 +1,138 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #FFFFFF;
+    color: #000000;
+    padding: 10px;
+}
+
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    border-bottom: 2px solid #000000;
+    padding: 10px 20px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #000000;
+    font-size: 20px;
+}
+
+.navbar img {
+    width: 65px;
+    height: 45px;
+    object-fit: contain;
+}
+
+
+.descripcion {
+    border: 3px solid #000000;
+    border-radius: 3px;
+
+    margin: 15px 10px 75px;
+    padding: 25px;
+
+    min-height: 190px;
+}
+
+.descripcion h1 {
+    font-size: 26px;
+    margin-bottom: 15px;
+}
+
+.descripcion p {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+
+.ejemplos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+
+    margin: 0 10px 75px;
+}
+
+.ejemplos h2 {
+    grid-column: 1 / -1;
+    margin-bottom: 5px;
+}
+
+.tarjeta {
+    border: 3px solid #000000;
+    border-radius: 3px;
+
+    padding: 20px;
+    min-height: 130px;
+}
+
+.tarjeta h3 {
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.tarjeta p {
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+
+
+footer {
+    border-top: 1px solid #000000;
+
+    padding: 20px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 40px;
+}
+
+footer h2 {
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+footer form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 45%;
+    max-width: 450px;
+}
+
+footer input,
+footer textarea {
+    padding: 8px;
+    border: 1px solid #000000;
+    border-radius: 3px;
+    width: 100%;
+}
+
+footer textarea {
+    min-height: 60px;
+    resize: vertical;
+}
+
+footer button {
+    padding: 8px;
+    cursor: pointer;
+    width: fit-content;
+}
