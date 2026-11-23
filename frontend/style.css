@@ -1,4 +1,5 @@
 
+
 * {
     margin: 0;
     padding: 0;
@@ -6,10 +7,9 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background-color: #FFFFFF;
-    color: #000000;
-    padding: 10px;
+    font-family: Inter, sans-serif;
+    background-color: #0B0B1F;
+    color: #e4d8d8;
 }
 
 
@@ -18,31 +18,34 @@ body {
     justify-content: space-between;
     align-items: center;
 
-    border-bottom: 2px solid #000000;
-    padding: 10px 20px;
+    border-bottom: 3px solid #A78BFA;
+    padding: 2px 10px;
 }
 
 .nav-links {
     display: flex;
     align-items: center;
     gap: 35px;
+    margin-right: 75px;
+
 }
 
 .navbar a {
     text-decoration: none;
-    color: #000000;
-    font-size: 20px;
+    color: #e4d8d8;
+    font-size: 27px;
+    font-weight: bold;
+
 }
 
-.navbar img {
-    width: 65px;
-    height: 45px;
-    object-fit: contain;
+.nav-img {
+    width: 185px;
+    height: auto;
 }
 
 
 .descripcion {
-    border: 3px solid #000000;
+    border: 3px solid #A78BFA;
     border-radius: 3px;
 
     margin: 15px 10px 75px;
@@ -54,13 +57,19 @@ body {
 .descripcion h1 {
     font-size: 26px;
     margin-bottom: 15px;
+    color : #8b5cf6;    
 }
 
-.descripcion p {
+.resaltar {
+    text-decoration: underline;
+    font-size: 20px;
+}
+
+.desc {
     font-size: 16px;
     margin-bottom: 12px;
+    margin-top: 10px;
 }
-
 
 .ejemplos {
     display: grid;
@@ -96,26 +105,31 @@ body {
 
 
 footer {
-    border-top: 1px solid #000000;
+    border-top: 3px solid #A78BFA;
 
-    padding: 20px;
+    padding: 25px 40px;
     display: flex;
-    justify-content: flex-start;
-    align-items: flex-start;
-    gap: 40px;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    margin-right: 10px;
+    margin-left: 10px;
 }
 
 footer h2 {
-    margin-bottom: 10px;
+    margin-bottom: 15px;
     font-size: 20px;
 }
 
 footer form {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    width: 45%;
-    max-width: 450px;
+    gap: 10px;
+    width: 350px;
+}
+
+footer label {
+    margin-bottom: 2px;
 }
 
 footer input,
@@ -127,12 +141,18 @@ footer textarea {
 }
 
 footer textarea {
-    min-height: 60px;
+    min-height: 80px;
     resize: vertical;
 }
 
 footer button {
-    padding: 8px;
+    padding: 8px 15px;
     cursor: pointer;
     width: fit-content;
+    margin-top: 5px;
+}
+
+footer .footer-img {
+    width: auto;
+    height: 355px;
 }
