@@ -6,5 +6,14 @@ const fetchActividades = async () => {
   return actividades;
 };
 
+const fetchHoras = async () => {
+  const data = await fetch(`${apiUrl}/horas`);
+  const horas = await data.json();
+  return horas;
+};
 
-console.log(fetchActividades())
+const fetchPlaylists = async () => {
+  const data = await fetch(`${apiUrl}/playlists`);
+  const playlists = await data.json();
+  return playlists;
+};
