@@ -1,6 +1,4 @@
-import { fetchActividades } from "./fetchApi";
+/*
+Archivo principal de JS en FRONT
 
-const consolear = async () => {
-  const actividades = await fetchActividades();
-  console.log(actividades)
-}
+*/
