@@ -1,19 +1,20 @@
-const apiUrl = "http://localhost:6767";
+const API_URL = "http://localhost:6767";
 
-const fetchActividades = async () => {
-  const data = await fetch(`${apiUrl}/actividades`);
-  const actividades = await data.json();
-  return actividades;
+const apiGet = async (endpoint) => {
+  try {
+    const response = await fetch(`${API_URL}${endpoint}`);
+
+    if (!response.ok) {
+      throw new Error(`Error HTTP ${response.status}: ${response.statusText}`);
+    }
+
+    return await response.json();
+  } catch (error) {
+    console.error(`Error al consultar ${endpoint}:`, error);
+    throw error;
+  }
 };
 
-const fetchHoras = async () => {
-  const data = await fetch(`${apiUrl}/horas`);
-  const horas = await data.json();
-  return horas;
-};
-
-const fetchPlaylists = async () => {
-  const data = await fetch(`${apiUrl}/playlists`);
-  const playlists = await data.json();
-  return playlists;
-};
+export const fetchActividades = () => apiGet("/actividades");
+export const fetchHoras = () => apiGet("/horas");
+export const fetchPlaylists = () => apiGet("/playlists");
