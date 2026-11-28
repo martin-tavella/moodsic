@@ -2,13 +2,16 @@
 Módulo que define las rutas para el manejo de playlist en Moodsic.
 */
 
-import { Router } from "express"
+import { Router } from "express";
+import pool from "../db/pool.js";
+import { PLAYLISTS_QUERIES } from "../db/queries/playlistsQueries.js";
 
 const router = Router();
 
 //GET /playlists
-router.get("/", (req, res) => {
-    res.json({ message: "No hay playlist disponibles"})
+router.get("/", async (req, res) => {
+  const results = await pool.query(PLAYLISTS_QUERIES.GET_PLAYLISTS);
+  res.json(results.rows);
 })
 
 router.post("/", (req, res) => {

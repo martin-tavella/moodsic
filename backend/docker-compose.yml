@@ -2,14 +2,23 @@ services:
   db:
     image: postgres:16
     container_name: moodsic_db
-    environment:
-      - POSTGRES_USER=poebase
-      - POSTGRES_PASSWORD=datadew
-      - POSTGRES_DB=moodsic
+    env_file:
+      - path: .env
+        required: true
     ports:
       - "5432:5432"
     volumes:
       - ./db:/docker-entrypoint-initdb.d
       - datos_moodsic:/var/lib/postgresql/data
+  backend:
+      build: .
+      container_name: moodsic_back
+      env_file:
+        - path: .env
+          required: true
+      ports:
+        - "6767:6767"
+      depends_on:
+        - db
 volumes:
   datos_moodsic:
