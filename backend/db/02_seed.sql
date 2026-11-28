@@ -36,6 +36,12 @@ INSERT INTO public.actividad VALUES (11, 'Limpieza', 0.85, 120);
 INSERT INTO public.actividad VALUES (12, 'Melancolia', 0.2, 75);
 INSERT INTO public.actividad VALUES (13, 'Desahogo', 0.2, 145);
 
+INSERT INTO public.hora VALUES
+(1, 'Mañana', 0.1, 5, 11, 6),
+(2, 'Tarde', 0.05, 10, 18, 12),
+(3, 'Noche', -0.05, -5, 23, 19),
+(4, 'Madrugada', -0.15, -15, 5, 0);
+
 
 --
 -- Data for Name: genero; Type: TABLE DATA; Schema: public; Owner: poebase
@@ -63,4 +69,4 @@ SELECT pg_catalog.setval('public.genero_id_seq', 1, false);
 
 \unrestrict WxBj0MoV1HvvlJAPgKXZFcgCbTcviFeW7v8HHl89YptbiBgvAyfAvV3SD6MLxLV
 
-COPY cancion (titulo, artista, genero, valence, duracion_seg, bpm) FROM '/docker-entrypoint-initdb.d/canciones.csv' WITH (FORMAT csv, HEADER true);
+COPY public.cancion (titulo, artista, genero, valence, duracion_seg, bpm) FROM '/docker-entrypoint-initdb.d/canciones.csv' WITH (FORMAT csv, HEADER true);

@@ -2,9 +2,9 @@ services:
   db:
     image: postgres:16
     container_name: moodsic_db
-    environment:
-      path: .env
-      required: true
+    env_file:
+      - path: .env
+        required: true
     ports:
       - "5432:5432"
     volumes:
