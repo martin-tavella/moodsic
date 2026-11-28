@@ -68,7 +68,6 @@ CREATE TABLE public.cancion (
     artista text NOT NULL,
     bpm integer NOT NULL,
     duracion_seg integer NOT NULL,
-    preview_url character varying(1000),
     valence double precision NOT NULL,
     genero character varying(80) NOT NULL
 );
@@ -96,42 +95,6 @@ ALTER SEQUENCE public.cancion_id_seq OWNER TO poebase;
 --
 
 ALTER SEQUENCE public.cancion_id_seq OWNED BY public.cancion.id;
-
-
---
--- Name: genero; Type: TABLE; Schema: public; Owner: poebase
---
-
-CREATE TABLE public.genero (
-    id integer NOT NULL,
-    nombre character varying(50) NOT NULL,
-    valence_genero double precision NOT NULL,
-    bpm_promedio double precision NOT NULL
-);
-
-
-ALTER TABLE public.genero OWNER TO poebase;
-
---
--- Name: genero_id_seq; Type: SEQUENCE; Schema: public; Owner: poebase
---
-
-CREATE SEQUENCE public.genero_id_seq
-    AS integer
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
-
-
-ALTER SEQUENCE public.genero_id_seq OWNER TO poebase;
-
---
--- Name: genero_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: poebase
---
-
-ALTER SEQUENCE public.genero_id_seq OWNED BY public.genero.id;
 
 
 --
@@ -238,13 +201,6 @@ ALTER TABLE ONLY public.cancion ALTER COLUMN id SET DEFAULT nextval('public.canc
 
 
 --
--- Name: genero id; Type: DEFAULT; Schema: public; Owner: poebase
---
-
-ALTER TABLE ONLY public.genero ALTER COLUMN id SET DEFAULT nextval('public.genero_id_seq'::regclass);
-
-
---
 -- Name: hora id; Type: DEFAULT; Schema: public; Owner: poebase
 --
 
@@ -280,22 +236,6 @@ ALTER TABLE ONLY public.actividad
 
 ALTER TABLE ONLY public.cancion
     ADD CONSTRAINT cancion_pkey PRIMARY KEY (id);
-
-
---
--- Name: genero genero_nombre_key; Type: CONSTRAINT; Schema: public; Owner: poebase
---
-
-ALTER TABLE ONLY public.genero
-    ADD CONSTRAINT genero_nombre_key UNIQUE (nombre);
-
-
---
--- Name: genero genero_pkey; Type: CONSTRAINT; Schema: public; Owner: poebase
---
-
-ALTER TABLE ONLY public.genero
-    ADD CONSTRAINT genero_pkey PRIMARY KEY (id);
 
 
 --
@@ -367,4 +307,3 @@ ALTER TABLE ONLY public.playlist
 --
 
 \unrestrict bfibKm5ln8Jsiboyl8fnwspkxQ2rHiMMOaw0QEGu9YrqnNJAxDETm0sdDY7FbZp
-

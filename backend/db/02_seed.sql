@@ -44,23 +44,10 @@ INSERT INTO public.hora VALUES
 
 
 --
--- Data for Name: genero; Type: TABLE DATA; Schema: public; Owner: poebase
---
-
-
-
---
 -- Name: actividad_id_seq; Type: SEQUENCE SET; Schema: public; Owner: poebase
 --
 
 SELECT pg_catalog.setval('public.actividad_id_seq', 13, true);
-
-
---
--- Name: genero_id_seq; Type: SEQUENCE SET; Schema: public; Owner: poebase
---
-
-SELECT pg_catalog.setval('public.genero_id_seq', 1, false);
 
 
 --
