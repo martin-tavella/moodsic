@@ -1,2 +1,104 @@
 @import "index.css";
 @import url("./descubrir.css");
+
+.descubrir {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  text-decoration: underline #A78BFA;
+}
+
+.descubrir-texto {
+  font-size: 18px;
+  text-align: center;
+  text-decoration: underline #A78BFA;
+}
+
+.filtrar-cancion {
+    display: flex;
+    border: 3px solid #A78BFA;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-items: center;
+
+    width: 90%;
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 30px;
+
+    border-radius: 12px;
+}
+
+.filtro {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 40%;
+}
+
+.filtro label {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.filtro select {
+    padding: 12px;
+    border: 6px solid #A78BFA;
+    border-radius: 7px;
+    background-color: #e4d8d8;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#btnConfirmar{
+    padding: 13px;
+    margin-top: 40px;
+    background-color: #A78BFA;
+    color: #e4d8d8;
+
+    border: none;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.playlist-gen {
+    width: 90%;
+    max-width: 1100px;
+    min-height: 250px;
+
+    margin: 35px auto;
+    padding: 30px;
+
+    background-color: #A78BFA;
+    border-radius: 12px;
+}
+
+.playlist-gen h2 {
+    color: #0B0B1F;
+    font-size: 23px;
+    margin-bottom: 25px;
+}
+
+.playlist-gen ul {
+    list-style: none;
+}
+
+.playlist-gen li {
+    padding: 15px;
+    border-bottom: 1px solid #0B0B1F;
+    font-size: 15px;
+}
+
+.element-1{
+    color: #0B0B1F;
+    font-size: 20px;
+    font-weight: bold;
+}
