@@ -1,5 +1,5 @@
-const API_URL = "http://localhost:6767";
 
+import { fetchActividades, fetchHoras } from "./fetch.js";
 document.addEventListener("DOMContentLoaded", () => {
 
     const actividadSelect = document.getElementById("actividad");
@@ -11,8 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
     async function cargarActividades() {
 
         try {
-            const respuesta = await fetch(`${API_URL}/actividades`);
-            const actividades = await respuesta.json();
+            const actividades = await fetchActividades();
 
             actividades.forEach(actividad => {
 
@@ -32,8 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
     async function cargarHoras() {
 
         try {
-            const respuesta = await fetch(`${API_URL}/horas`);
-            const horas = await respuesta.json();
+            const horas = await fetchHoras();
 
             horas.forEach(hora => {
 
