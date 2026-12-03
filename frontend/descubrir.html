@@ -22,5 +22,45 @@
             
         </nav>
     </header>
+
+    <section class="descubrir">
+        <h1>Descubrí nueva musica</h1>
+        <br>
+        <p class="descubrir-texto">
+            Abajo en el menu, elegí qué actividad estás realizando y en qué momento
+            del día te encontrás. Moodsic generará una playlist de canciones variadas
+            adaptada al momento deseado.
+            </p>
+    </section>
+
+    <section class="filtrar-cancion"> 
+        <div class="filtro"> 
+        <label for="actividad">Actividad:</label>
+        
+            <select id="actividad"> 
+                <option value="">Seleccione una actividad</option>
+            </select>
+        </div>
+
+        <div class="filtro"> 
+            <label for="hora">En qué momento del día:</label>
+            <select id="hora"> 
+                <option value="">Seleccione un momento del día</option>
+            </select>
+        </div>
+
+        <button type="button" id="btnConfirmar">
+        Confirmar selección
+        </button>
+    </section>
+
+    <section class="playlist-gen">  
+        <h2>Playlist generada:</h2>
+         <ul id="listaCanciones">
+                <li class="element-1">Seleccioná una actividad y un horario para descubrir música.</li>
+         </ul>
+    </section>
+
+    <script type="module" src="./scripts/descubrir.js"></script>
 </body>
 </html>
