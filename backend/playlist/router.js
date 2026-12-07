@@ -20,4 +20,16 @@ router.post("/", (req, res) => {
   })
 })
 
+router.put("/:id", (req, res) => {
+  res.json({
+    message: `La playlist ${req.params.id} ha sido rerolleada`
+  })
+})
+
+router.delete("/:id", (req, res) => {
+  res.json({
+    message: `La playlist ${req.params.id} fue eliminada exitosamente!``
+  })
+})
+
 export default router;
