@@ -3,7 +3,7 @@ Módulo que define las rutas para el manejo de playlist en Moodsic.
 */
 
 import { Router } from "express";
-import { getGeneratedPlaylists, createPlaylist, getPlaylistById } from "./service.playlist.js"
+import { getGeneratedPlaylists, createPlaylist, getPlaylistById, rerollPlaylist } from "./service.playlist.js"
 const router = Router();
 
 //GET /playlists
@@ -30,9 +30,18 @@ router.post("/", async (req, res) => {
   })
 })
 
-router.put("/:id", (req, res) => {
-  res.json({
-    message: `La playlist ${req.params.id} ha sido rerolleada`
+router.put("/:id", async (req, res) => {
+  const { actividad, hora } = req.body;
+  const id = req.params.id;
+  const playlistId = await rerollPlaylist(actividad, hora, id);
+  if (!playlistId) {
+      res.status(400).json({ message: "No se ha podido rerollear la playlist." })
+      return
+  }
+  const playlist = await getPlaylistById(playlistId);
+  res.status(200).json({
+    playlist,
+    message: `La playlist fue rerolleada exitosamente!`
   })
 })
 

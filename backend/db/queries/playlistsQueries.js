@@ -54,6 +54,52 @@ const PLAYLISTS_QUERIES = {
       )
       SELECT id AS playlist_id FROM nueva_playlist;
         `,
+  REROLL_PLAYLIST: `
+    WITH params AS (
+          SELECT
+            a.id AS actividad_id,
+            h.id AS hora_dia_id,
+      	(a.valence + h.valence_mod) AS valence_calc,
+            (a.bpm + h.bpm_mod) AS bpm_cal
+          FROM actividad a
+          JOIN hora h ON h.nombre = $3
+          WHERE a.nombre = $2
+        ),
+        playlist_actualizada AS (
+          UPDATE playlist p
+          SET
+      	actividad_id = params.actividad_id,
+      	hora_dia_id = params.hora_dia_id,
+            valence_calc = params.valence_calc,
+            bpm_cal = params.bpm_cal
+          FROM params
+          WHERE p.id = $1
+          RETURNING p.id
+        ),
+        borrar_canciones AS (
+          DELETE FROM playlist_cancion
+          WHERE playlist_id IN (SELECT id FROM playlist_actualizada)
+          RETURNING cancion_id
+        ),
+        insert_canciones AS (
+          INSERT INTO playlist_cancion (playlist_id, cancion_id)
+          SELECT pa.id, c.id
+          FROM playlist_actualizada pa
+          CROSS JOIN (
+            SELECT c.id
+            FROM cancion c
+      	CROSS JOIN params p
+      	WHERE c.valence BETWEEN p.valence_calc - 0.15 AND
+            p.valence_calc + 0.15
+      	  AND c.bpm BETWEEN p.bpm_cal - 10 AND p.bpm_cal + 10
+              AND c.genero NOT IN ('kids', 'children', 'sleep')
+            ORDER BY RANDOM()
+            LIMIT 15
+          ) c
+          WHERE (SELECT COUNT(*) FROM borrar_canciones) >= 0
+        )
+        SELECT id AS playlist_id FROM playlist_actualizada;
+    `,
   GET_BY_ID: `
   SELECT c.titulo, c.artista, c.genero, c.duracion_seg, p.nombre from cancion c
   JOIN playlist_cancion pc on pc.cancion_id = c.id
