@@ -107,8 +107,15 @@ const PLAYLISTS_QUERIES = {
   WHERE p.id = $1;
     `,
   DELETE_BY_ID: `
-  DELETE FROM playlist
-  WHERE id = $1;
+  WITH borrar_canciones AS (
+        DELETE FROM playlist_cancion
+        WHERE playlist_id = $1
+        RETURNING playlist_id
+      )
+      DELETE FROM playlist
+      WHERE id = $1
+        AND (SELECT COUNT(*) FROM borrar_canciones) >= 0
+      RETURNING id;
   `
 };
 

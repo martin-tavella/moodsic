@@ -17,8 +17,7 @@ export const getGeneratedPlaylists = async () => {
   return results.rows;
 };
 
-export const createPlaylist = async (actividad, hora) => {
-  const nombre = `${actividad} por la ${hora}`
+export const createPlaylist = async (actividad, hora, nombre) => {
   const results = await pool.query(QUERIES.INSERT_PLAYLIST, [actividad, hora, nombre]);
   return results.rows[0]?.playlist_id;
 }
@@ -27,3 +26,8 @@ export const rerollPlaylist = async (actividad, hora, id) => {
   const results = await pool.query(QUERIES.REROLL_PLAYLIST, [id, actividad, hora])
   return results.rows[0]?.playlist_id;
 };
+
+export const deletePlaylist = async (id) => {
+  const results = await pool.query(QUERIES.DELETE_BY_ID, [id]);
+  return results.rows;
+}

@@ -3,7 +3,7 @@ Módulo que define las rutas para el manejo de playlist en Moodsic.
 */
 
 import { Router } from "express";
-import { getGeneratedPlaylists, createPlaylist, getPlaylistById, rerollPlaylist } from "./service.playlist.js"
+import { getGeneratedPlaylists, createPlaylist, getPlaylistById, rerollPlaylist, deletePlaylist } from "./service.playlist.js"
 const router = Router();
 
 //GET /playlists
@@ -17,8 +17,8 @@ router.get("/", async (req, res) => {
 });
 
 router.post("/", async (req, res) => {
-  const { actividad, hora } = req.body;
-  const playlistId = await createPlaylist(actividad, hora);
+  const { actividad, hora, nombre } = req.body;
+  const playlistId = await createPlaylist(actividad, hora, nombre);
   if (!playlistId) {
     res.status(400).json({ message: "No se ha podido crear la playlist." })
     return
@@ -45,8 +45,14 @@ router.put("/:id", async (req, res) => {
   })
 })
 
-router.delete("/:id", (req, res) => {
-  res.json({
+router.delete("/:id", async (req, res) => {
+  const id = req.params.id;
+  const result = await deletePlaylist(id);
+  if (!result) {
+    res.status(400).json({ error: "No se pudo borrar la playlist" });
+    return;
+  };
+  res.status(200).json({
     message: `La playlist ${req.params.id} fue eliminada exitosamente!`
   })
 })
