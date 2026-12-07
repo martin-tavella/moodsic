@@ -43,30 +43,34 @@ body {
     height: auto;
 }
 
+.bienvenida {
+    text-align: center;
+    margin-bottom: 50px
+}
+
+.resaltar {
+    font-size: 55px;
+    color: #A78BFA;
+}
+
+.resal{
+    font-size: 25px;
+    color: #e4d8d8;
+}
+
 
 .descripcion {
     border: 3px solid #A78BFA;
     border-radius: 3px;
 
-    margin: 15px 10px 75px;
+    margin: 15px 100px 75px;
     padding: 25px;
 
     min-height: 190px;
 }
 
-.descripcion h1 {
-    font-size: 26px;
-    margin-bottom: 15px;
-    color : #8b5cf6;    
-}
-
-.resaltar {
-    text-decoration: underline;
-    font-size: 20px;
-}
-
 .desc {
-    font-size: 16px;
+    font-size: 20px;
     margin-bottom: 12px;
     margin-top: 10px;
 }
@@ -155,4 +159,17 @@ footer button {
 footer .footer-img {
     width: auto;
     height: 355px;
+}
+
+.submit-button{
+    background-color: #A78BFA;
+    color: #0B0B1F;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 18px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: auto;
+    align-self: flex-end;
 }

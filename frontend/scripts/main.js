@@ -1,4 +1,0 @@
-/*
-Archivo principal de JS en FRONT
-
-*/
