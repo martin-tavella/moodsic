@@ -13,8 +13,22 @@ export const getPlaylistById = async (id) => {
   return { nombre, canciones }
 }
 export const getGeneratedPlaylists = async () => {
-  const results = await pool.query(QUERIES.GET_GENERATED);
-  return results.rows;
+  const { rows } = await pool.query(QUERIES.GET_GENERATED);
+  const playlists = {};
+
+  for (const { playlist_id, playlist_nombre, fecha_creacion, ...cancion } of rows) {
+    if (!playlists[playlist_id]) {
+      playlists[playlist_id] = {
+        playlist_id,
+        playlist_nombre,
+        fecha_creacion,
+        canciones: [],
+      };
+    }
+    playlists[playlist_id].canciones.push(cancion);
+  }
+
+  return Object.values(playlists);
 };
 
 export const createPlaylist = async (actividad, hora, nombre) => {
