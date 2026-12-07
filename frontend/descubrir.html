@@ -27,35 +27,30 @@
         <h1>Descubrí nueva musica</h1>
         <br>
         <p class="descubrir-texto">
-            Abajo en el menu, elegí qué actividad estás realizando y en qué momento
-            del día te encontrás. Moodsic generará una playlist de canciones variadas
-            adaptada al momento deseado.
+            ¡Elegí que vamos a hacer y cuando lo haremos! Moodsic generará una playlist ideal para cada caso.
             </p>
     </section>
 
-    <section class="filtrar-cancion"> 
-        <div class="filtro"> 
-        <label for="actividad">Actividad:</label>
-        
-            <select id="actividad"> 
-                <option value="">Seleccione una actividad</option>
-            </select>
+    <section class="filtrar-cancion">
+    <div class="filtro">
+        <label>Actividad:</label>
+        <div id="actividad" class="pills-container">
         </div>
+    </div>
 
-        <div class="filtro"> 
-            <label for="hora">En qué momento del día:</label>
-            <select id="hora"> 
-                <option value="">Seleccione un momento del día</option>
-            </select>
+    <div class="filtro">
+        <label>Momento del día:</label>
+        <div id="hora" class="pills-container">
         </div>
+    </div>
 
-        <button type="button" id="btnConfirmar">
+    <button type="button" id="btnConfirmar">
         Confirmar selección
-        </button>
-    </section>
+    </button>
+</section>
 
     <section class="playlist-gen">  
-        <h2>Playlist generada:</h2>
+        <h2>Playlist</h2>
          <ul id="listaCanciones">
                 <li class="element-1">Seleccioná una actividad y un horario para descubrir música.</li>
          </ul>
@@ -63,4 +58,41 @@
 
     <script type="module" src="./scripts/descubrir.js"></script>
 </body>
+
+<footer>
+    <section class="descripcion">
+    <h1>
+        ¿Cómo funciona?
+    </h1>
+    <h3>
+        Moodsic tras bambalinas
+    </h3>
+    <p class="desc">
+        Podemos clasificar toda cancion basandonos en dos valores
+        <b>Valence</b> y <b>BPM</b>
+    </p>
+    <p>
+        <b>VALENCE</b> Este el parametro que útilizamos para saber la emoción estimada que cada canción intenta evocar.
+        Veamos unos ejemplos.
+    </p>
+    <p>
+        <b>Feliz:</b> Valence entre 0.75 y 0.85
+    </p>
+    <p>
+        <b>Enojado:</b> Valence entre 0.15 y 0.25
+    </p>
+    <p>
+        <b>Melancolía:</b> Valence entre 0.15 y 0.25
+    </p>
+    <p>
+        Como podemos ver una canción que intenta sonar <b>enojada</b> tiene el mismo rango que una que intenta evocar <b>melancolía</b>.
+        Esto puede causar que entren canciones indeseadas en la playlist que buscamos crear. Para encontrar la cancion perfecta
+        para cada momento usamos un segundo parametro para filtrar tus canciones.
+    </p>
+    <p>
+        <b>BPM</b> También conocido como el compás de la canción, marca el ritmo. Esta es la diferencia entre una cancion enojada
+        y una triste, la cual esperariamos que suene mas lenta y calmada, no a la velocidad de una cancion de metal.
+    </p>
+    </section>
+</footer>
 </html>
