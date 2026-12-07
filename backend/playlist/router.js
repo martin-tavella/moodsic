@@ -5,14 +5,17 @@ Módulo que define las rutas para el manejo de playlist en Moodsic.
 import { Router } from "express";
 import pool from "../db/pool.js";
 import { PLAYLISTS_QUERIES } from "../db/queries/playlistsQueries.js";
-
+import { getRandomPlaylists } from "./service.playlist.js"
 const router = Router();
 
 //GET /playlists
 router.get("/", async (req, res) => {
-  const results = await pool.query(PLAYLISTS_QUERIES.GET_PLAYLISTS);
-  res.json(results.rows);
-})
+  const results = await getRandomPlaylists();
+  if (!results) {
+    res.sendStatus(404).json({ message: "¡No hay playlists generadas actualmente!" })
+  };
+  res.json(results)
+});
 
 router.post("/", (req, res) => {
   res.json({
@@ -32,4 +35,4 @@ router.delete("/:id", (req, res) => {
   })
 })
 
-export default router;
+export default router
