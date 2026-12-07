@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 btn.addEventListener("click", () => {
                     actividadContainer.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
                     btn.classList.add("active");
-                    // Save the selected ID right on the container
+
                     actividadContainer.dataset.selectedId = actividad.id;
                 });
 
@@ -34,7 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
     async function cargarHoras() {
         try {
             const horas = await fetchHoras();
-            const horaActual = new Date().getHours(); // Returns 0 to 23
+            const horaActual = new Date().getHours();
 
             horas.forEach(hora => {
                 const btn = document.createElement("button");
@@ -42,7 +42,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 btn.classList.add("pill-btn");
                 btn.textContent = hora.nombre;
 
-                // Auto-select if current hour falls within [hora_inicio, hora_fin]
                 if (horaActual >= hora.hora_inicio && horaActual <= hora.hora_fin) {
                     btn.classList.add("active");
                     horaContainer.dataset.selectedId = hora.id;
