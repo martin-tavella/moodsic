@@ -3,20 +3,57 @@ Módulo que define las rutas para el manejo de playlist en Moodsic.
 */
 
 import { Router } from "express";
-import pool from "../db/pool.js";
-import { PLAYLISTS_QUERIES } from "../db/queries/playlistsQueries.js";
-
+import { getGeneratedPlaylists, createPlaylist, getPlaylistById, rerollPlaylist, deletePlaylist } from "./service.playlist.js"
 const router = Router();
 
 //GET /playlists
 router.get("/", async (req, res) => {
-  const results = await pool.query(PLAYLISTS_QUERIES.GET_PLAYLISTS);
-  res.json(results.rows);
+  const results = await getGeneratedPlaylists();
+  if (!results) {
+    res.status(404).json({ message: "¡No hay playlists generadas actualmente!" })
+    return
+  };
+  res.json(results);
+});
+
+router.post("/", async (req, res) => {
+  const { actividad, hora, nombre } = req.body;
+  const playlistId = await createPlaylist(actividad, hora, nombre);
+  if (!playlistId) {
+    res.status(400).json({ message: "No se ha podido crear la playlist." })
+    return
+  }
+  const playlist = await getPlaylistById(playlistId);
+  res.status(201).json({
+    playlist,
+    message: `La playlist fue creada exitosamente!`
+  })
 })
 
-router.post("/", (req, res) => {
-  res.json({
-    message: `${req.body} fue creado exitosamente!`
+router.put("/:id", async (req, res) => {
+  const { actividad, hora } = req.body;
+  const id = req.params.id;
+  const playlistId = await rerollPlaylist(actividad, hora, id);
+  if (!playlistId) {
+      res.status(400).json({ message: "No se ha podido rerollear la playlist." })
+      return
+  }
+  const playlist = await getPlaylistById(playlistId);
+  res.status(200).json({
+    playlist,
+    message: `La playlist fue rerolleada exitosamente!`
+  })
+})
+
+router.delete("/:id", async (req, res) => {
+  const id = req.params.id;
+  const result = await deletePlaylist(id);
+  if (!result) {
+    res.status(400).json({ error: "No se pudo borrar la playlist" });
+    return;
+  };
+  res.status(200).json({
+    message: `La playlist ${req.params.id} fue eliminada exitosamente!`
   })
 })
 
