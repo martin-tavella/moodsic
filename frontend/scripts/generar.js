@@ -117,7 +117,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     playlist.canciones.forEach(cancion => {
       const li = document.createElement("li");
-      li.textContent = `${cancion.titulo} - ${cancion.artista} - duración ${cancion.duracion} - género: ${cancion.genero}`;
+      li.textContent = `${cancion.titulo} - ${cancion.artista} - ${cancion.duracion_seg}s - género: ${cancion.genero}`;
       listaCanciones.appendChild(li);
     });
   }
