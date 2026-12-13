@@ -10,7 +10,7 @@ export const getPlaylistById = async (id) => {
   const nombre = rows[0].nombre;
   const canciones = rows.map(({ nombre, ...cancion }) => cancion);
 
-  return { nombre, canciones }
+  return { id, nombre, canciones }
 }
 export const getGeneratedPlaylists = async () => {
   const { rows } = await pool.query(QUERIES.GET_GENERATED);

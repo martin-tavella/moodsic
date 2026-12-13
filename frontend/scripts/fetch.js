@@ -15,10 +15,17 @@ const apiGet = async (endpoint) => {
   }
 };
 
-export const createPlaylist = async (nombre, actividad, hora) => {
+export const rollPlaylist = async (nombre, actividad, hora, method, id) => {
+  let endpoint;
+  if (method == "POST") {
+    endpoint = `${API_URL}/playlists`
+  } else {
+    endpoint = `${API_URL}/playlists/${id}`
+  }
+
   try {
-    const response = await fetch(`${API_URL}/playlists`, {
-      method: "POST",
+    const response = await fetch(endpoint, {
+      method,
       headers: {
         "Content-Type": "application/json",
       },
@@ -33,6 +40,9 @@ export const createPlaylist = async (nombre, actividad, hora) => {
     throw error;
   }
 };
+
 export const fetchActividades = () => apiGet("/actividades");
 export const fetchHoras = () => apiGet("/horas");
 export const fetchPlaylists = () => apiGet("/playlists");
+export const createPlaylist = (nombre, actividad, hora) => rollPlaylist(nombre, actividad, hora, "POST");
+export const rerollPlaylist = (nombre, actividad, hora, id) => rollPlaylist(nombre, actividad, hora, "PUT", id);

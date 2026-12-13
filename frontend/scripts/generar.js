@@ -1,12 +1,15 @@
-import { createPlaylist, fetchActividades, fetchHoras } from "./fetch.js";
+import { createPlaylist, fetchActividades, fetchHoras, rerollPlaylist } from "./fetch.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   const actividadContainer = document.getElementById("actividad");
   const horaContainer = document.getElementById("hora");
   const btnConfirmar = document.getElementById("btnConfirmar");
+  const btnReroll = document.getElementById("btnReroll");
+  const btnEliminar = document.getElementById("btnEliminar");
   const listaCanciones = document.getElementById("listaCanciones");
   const playlistTitulo = document.querySelector(".playlist-gen h2");
   let playlistGenerada = null;
+
   const seleccion = {
     actividad: null,
     hora: null
@@ -77,6 +80,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!playlist) {
       playlistTitulo.textContent = "Playlist";
+      btnReroll.hidden = true;
+      btnEliminar.hidden = true;
       const li = document.createElement("li");
       li.classList.add("element-1");
       li.textContent = "Seleccioná una actividad y un horario para descubrir música.";
@@ -85,6 +90,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     playlistTitulo.textContent = playlist.nombre || "Playlist";
+    btnReroll.hidden = false;
+    btnEliminar.hidden = false;
 
     if (!Array.isArray(playlist.canciones) || playlist.canciones.length === 0) {
       const li = document.createElement("li");
@@ -111,6 +118,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const { playlist } = await createPlaylist(nombre, seleccion.actividad, seleccion.hora);
       console.log("Respuesta createPlaylist:", playlist);
       playlistGenerada = playlist;
+      console.log(playlistGenerada.id)
       renderPlaylist(playlistGenerada);
     } catch (error) {
       console.error("Error al crear la playlist:", error);
@@ -122,4 +130,19 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   })
 
+  btnReroll.addEventListener("click", async () => {
+    const nombre = document.getElementById("nombrePlaylist").value.trim();
+    try {
+      const { playlist } = await rerollPlaylist(nombre, seleccion.actividad, seleccion.hora, playlistGenerada.id);
+      playlistGenerada = playlist
+      renderPlaylist(playlistGenerada);
+    } catch (error) {
+      console.error("Error al crear la playlist:", error);
+      listaCanciones.innerHTML = "";
+      const li = document.createElement("li");
+      li.classList.add("element-1");
+      li.textContent = "Error al generar la playlist. Revisá la consola para más detalles.";
+      listaCanciones.appendChild(li);
+    }
+  })
 })

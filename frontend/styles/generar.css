@@ -100,10 +100,58 @@
     border-radius: 12px;
 }
 
+.playlist-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
 .playlist-gen h2 {
     color: #0B0B1F;
     font-size: 23px;
-    margin-bottom: 25px;
+}
+
+.playlist-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.reroll-btn,
+.delete-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background-color: #0B0B1F;
+    color: #e4d8d8;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.delete-btn {
+    padding: 10px 12px;
+}
+
+.reroll-btn:hover {
+    background-color: #1c1c3d;
+}
+
+.delete-btn:hover {
+    background-color: #7f1d1d;
+    color: #ffffff;
+}
+
+.reroll-btn[hidden],
+.delete-btn[hidden] {
+    display: none;
 }
 
 .playlist-gen ul {
