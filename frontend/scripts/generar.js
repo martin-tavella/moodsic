@@ -6,13 +6,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const btnConfirmar = document.getElementById("btnConfirmar");
   const listaCanciones = document.getElementById("listaCanciones");
   const playlistTitulo = document.querySelector(".playlist-gen h2");
-
+  let playlistGenerada = null;
   const seleccion = {
     actividad: null,
     hora: null
-  };
+  }
 
-  let playlistGenerada = null;
 
   cargarActividades();
   cargarHoras();
@@ -73,7 +72,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-
   function renderPlaylist(playlist) {
     listaCanciones.innerHTML = "";
 
@@ -110,8 +108,9 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
     try {
-      const result = await createPlaylist(nombre, seleccion.actividad, seleccion.hora);
-      playlistGenerada = result;
+      const { playlist } = await createPlaylist(nombre, seleccion.actividad, seleccion.hora);
+      console.log("Respuesta createPlaylist:", playlist);
+      playlistGenerada = playlist;
       renderPlaylist(playlistGenerada);
     } catch (error) {
       console.error("Error al crear la playlist:", error);
@@ -121,5 +120,6 @@ document.addEventListener("DOMContentLoaded", () => {
       li.textContent = "Error al generar la playlist. Revisá la consola para más detalles.";
       listaCanciones.appendChild(li);
     }
-  });
+  })
+
 })
