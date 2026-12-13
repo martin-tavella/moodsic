@@ -1,12 +1,18 @@
-import { fetchActividades, fetchHoras } from "./fetch.js";
+import { createPlaylist, fetchActividades, fetchHoras } from "./fetch.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   const actividadContainer = document.getElementById("actividad");
   const horaContainer = document.getElementById("hora");
+  const btnConfirmar = document.getElementById("btnConfirmar");
+  const listaCanciones = document.getElementById("listaCanciones");
+  const playlistTitulo = document.querySelector(".playlist-gen h2");
+
   const seleccion = {
     actividad: null,
     hora: null
-  }
+  };
+
+  let playlistGenerada = null;
 
   cargarActividades();
   cargarHoras();
@@ -50,6 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (horaActual >= hora.hora_inicio && horaActual <= hora.hora_fin) {
           btn.classList.add("active");
           horaContainer.dataset.selectedId = hora.id;
+          seleccion.hora = hora.nombre;
         }
 
         btn.addEventListener("click", () => {
@@ -66,7 +73,53 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  async function crearPlaylist() {
 
+  function renderPlaylist(playlist) {
+    listaCanciones.innerHTML = "";
+
+    if (!playlist) {
+      playlistTitulo.textContent = "Playlist";
+      const li = document.createElement("li");
+      li.classList.add("element-1");
+      li.textContent = "Seleccioná una actividad y un horario para descubrir música.";
+      listaCanciones.appendChild(li);
+      return;
+    }
+
+    playlistTitulo.textContent = playlist.nombre || "Playlist";
+
+    if (!Array.isArray(playlist.canciones) || playlist.canciones.length === 0) {
+      const li = document.createElement("li");
+      li.classList.add("element-1");
+      li.textContent = "No se encontraron canciones para esta selección.";
+      listaCanciones.appendChild(li);
+      return;
+    }
+
+    playlist.canciones.forEach(cancion => {
+      const li = document.createElement("li");
+      li.textContent = `${cancion.titulo} - ${cancion.artista} - duración ${cancion.duracion} - género: ${cancion.genero}`;
+      listaCanciones.appendChild(li);
+    });
   }
+
+  btnConfirmar.addEventListener("click", async () => {
+    const nombre = document.getElementById("nombrePlaylist").value.trim();
+    if (!seleccion.hora || !seleccion.actividad || !nombre) {
+      alert("Elige un nombre, actividad y hora para tu playlist");
+      return;
+    }
+    try {
+      const result = await createPlaylist(nombre, seleccion.actividad, seleccion.hora);
+      playlistGenerada = result;
+      renderPlaylist(playlistGenerada);
+    } catch (error) {
+      console.error("Error al crear la playlist:", error);
+      listaCanciones.innerHTML = "";
+      const li = document.createElement("li");
+      li.classList.add("element-1");
+      li.textContent = "Error al generar la playlist. Revisá la consola para más detalles.";
+      listaCanciones.appendChild(li);
+    }
+  });
 })

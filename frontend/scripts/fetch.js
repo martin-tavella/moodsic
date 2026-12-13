@@ -29,7 +29,7 @@ export const createPlaylist = async (nombre, actividad, hora) => {
     }
     return await response.json()
   } catch (error) {
-    console.error(`Error al consultar ${endpoint}:`, error);
+    console.error("Error al consultar /playlists:", error);
     throw error;
   }
 };
