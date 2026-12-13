@@ -1,62 +1,185 @@
-import { fetchActividades, fetchHoras } from "./fetch.js";
+import { createPlaylist, deletePlaylist, fetchActividades, fetchHoras, rerollPlaylist } from "./fetch.js";
 
 document.addEventListener("DOMContentLoaded", () => {
-    const actividadContainer = document.getElementById("actividad");
-    const horaContainer = document.getElementById("hora");
+  const actividadContainer = document.getElementById("actividad");
+  const horaContainer = document.getElementById("hora");
+  const btnConfirmar = document.getElementById("btnConfirmar");
+  const btnReroll = document.getElementById("btnReroll");
+  const btnEliminar = document.getElementById("btnEliminar");
+  const nombreInput = document.getElementById("nombrePlaylist");
+  const listaCanciones = document.getElementById("listaCanciones");
+  const playlistTitulo = document.querySelector(".playlist-gen h2");
+  let playlistGenerada = null;
 
-    cargarActividades();
-    cargarHoras();
+  const seleccion = {
+    actividad: null,
+    hora: null
+  }
 
-    async function cargarActividades() {
-        try {
-            const actividades = await fetchActividades();
 
-            actividades.forEach(actividad => {
-                const btn = document.createElement("button");
-                btn.type = "button";
-                btn.classList.add("pill-btn");
-                btn.textContent = actividad.nombre;
+  cargarActividades();
+  cargarHoras();
 
-                btn.addEventListener("click", () => {
-                    actividadContainer.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
-                    btn.classList.add("active");
+  async function cargarActividades() {
+    try {
+      const actividades = await fetchActividades();
 
-                    actividadContainer.dataset.selectedId = actividad.id;
-                });
+      actividades.forEach(actividad => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.classList.add("pill-btn");
+        btn.textContent = actividad.nombre;
 
-                actividadContainer.appendChild(btn);
-            });
-        } catch (error) {
-            console.error("Error al cargar actividades:", error);
+        btn.addEventListener("click", () => {
+          actividadContainer.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          actividadContainer.dataset.selectedId = actividad.id;
+          seleccion.actividad = actividad.nombre;
+        });
+
+        actividadContainer.appendChild(btn);
+      });
+    } catch (error) {
+      console.error("Error al cargar actividades:", error);
+    }
+  }
+
+  async function cargarHoras() {
+    try {
+      const horas = await fetchHoras();
+      const horaActual = new Date().getHours();
+
+      horas.forEach(hora => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.classList.add("pill-btn");
+        btn.textContent = hora.nombre;
+
+        if (horaActual >= hora.hora_inicio && horaActual <= hora.hora_fin) {
+          btn.classList.add("active");
+          horaContainer.dataset.selectedId = hora.id;
+          seleccion.hora = hora.nombre;
         }
+
+        btn.addEventListener("click", () => {
+          horaContainer.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          horaContainer.dataset.selectedId = hora.id;
+          seleccion.hora = hora.nombre;
+        });
+
+        horaContainer.appendChild(btn);
+      });
+    } catch (error) {
+      console.error("Error al cargar horas:", error);
+    }
+  }
+
+  function setInputsBloqueados(bloqueado) {
+    nombreInput.disabled = bloqueado;
+    btnConfirmar.disabled = bloqueado;
+    actividadContainer.querySelectorAll(".pill-btn").forEach(b => {
+      b.disabled = bloqueado;
+    });
+    horaContainer.querySelectorAll(".pill-btn").forEach(b => {
+      b.disabled = bloqueado;
+    });
+  }
+
+  function renderPlaylist(playlist) {
+    listaCanciones.innerHTML = "";
+
+    if (!playlist) {
+      playlistTitulo.textContent = "Playlist";
+      btnReroll.hidden = true;
+      btnEliminar.hidden = true;
+      setInputsBloqueados(false);
+      const li = document.createElement("li");
+      li.classList.add("element-1");
+      li.textContent = "Seleccioná una actividad y un horario para descubrir música.";
+      listaCanciones.appendChild(li);
+      return;
     }
 
-    async function cargarHoras() {
-        try {
-            const horas = await fetchHoras();
-            const horaActual = new Date().getHours();
+    playlistTitulo.textContent = playlist.nombre || "Playlist";
+    btnReroll.hidden = false;
+    btnEliminar.hidden = false;
+    setInputsBloqueados(true);
 
-            horas.forEach(hora => {
-                const btn = document.createElement("button");
-                btn.type = "button";
-                btn.classList.add("pill-btn");
-                btn.textContent = hora.nombre;
-
-                if (horaActual >= hora.hora_inicio && horaActual <= hora.hora_fin) {
-                    btn.classList.add("active");
-                    horaContainer.dataset.selectedId = hora.id;
-                }
-
-                btn.addEventListener("click", () => {
-                    horaContainer.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
-                    btn.classList.add("active");
-                    horaContainer.dataset.selectedId = hora.id;
-                });
-
-                horaContainer.appendChild(btn);
-            });
-        } catch (error) {
-            console.error("Error al cargar horas:", error);
-        }
+    if (!Array.isArray(playlist.canciones) || playlist.canciones.length === 0) {
+      const li = document.createElement("li");
+      li.classList.add("element-1");
+      li.textContent = "No se encontraron canciones para esta selección.";
+      listaCanciones.appendChild(li);
+      return;
     }
-});
+
+    playlist.canciones.forEach(cancion => {
+      const li = document.createElement("li");
+      li.textContent = `${cancion.titulo} - ${cancion.artista} - ${cancion.duracion_seg}s - género: ${cancion.genero}`;
+      listaCanciones.appendChild(li);
+    });
+  }
+
+  btnConfirmar.addEventListener("click", async () => {
+    const nombre = nombreInput.value.trim();
+    if (!seleccion.hora || !seleccion.actividad || !nombre) {
+      alert("Elige un nombre, actividad y hora para tu playlist");
+      return;
+    }
+    try {
+      const { playlist } = await createPlaylist(nombre, seleccion.actividad, seleccion.hora);
+      playlistGenerada = playlist;
+      renderPlaylist(playlistGenerada);
+    } catch (error) {
+      console.error("Error al crear la playlist:", error);
+      listaCanciones.innerHTML = "";
+      const li = document.createElement("li");
+      li.classList.add("element-1");
+      li.textContent = "Error al generar la playlist. Revisá la consola para más detalles.";
+      listaCanciones.appendChild(li);
+    }
+  })
+
+  btnReroll.addEventListener("click", async () => {
+    const nombre = nombreInput.value.trim();
+    try {
+      const { playlist } = await rerollPlaylist(nombre, seleccion.actividad, seleccion.hora, playlistGenerada.id);
+      playlistGenerada = playlist
+      renderPlaylist(playlistGenerada);
+    } catch (error) {
+      console.error("Error al crear la playlist:", error);
+      listaCanciones.innerHTML = "";
+      const li = document.createElement("li");
+      li.classList.add("element-1");
+      li.textContent = "Error al generar la playlist. Revisá la consola para más detalles.";
+      listaCanciones.appendChild(li);
+    }
+  });
+
+  btnEliminar.addEventListener("click", async () => {
+    if (!playlistGenerada?.id) return;
+
+    try {
+      await deletePlaylist(playlistGenerada.id);
+      playlistGenerada = null;
+      renderPlaylist(null);
+
+      nombreInput.value = "";
+      actividadContainer.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+      horaContainer.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+      delete actividadContainer.dataset.selectedId;
+      delete horaContainer.dataset.selectedId;
+      seleccion.actividad = null;
+      seleccion.hora = null;
+    } catch (error) {
+      console.error("Error al eliminar la playlist:", error);
+      listaCanciones.innerHTML = "";
+      const li = document.createElement("li");
+      li.classList.add("element-1");
+      li.textContent = "Error al eliminar la playlist. Revisá la consola para más detalles.";
+      listaCanciones.appendChild(li);
+    }
+  });
+})
