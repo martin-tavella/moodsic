@@ -154,6 +154,13 @@
     display: none;
 }
 
+.filtro input[type="text"]:disabled,
+.pill-btn:disabled,
+#btnConfirmar:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
 .playlist-gen ul {
     list-style: none;
 }

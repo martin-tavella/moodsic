@@ -15,7 +15,7 @@ const apiGet = async (endpoint) => {
   }
 };
 
-export const rollPlaylist = async (nombre, actividad, hora, method, id) => {
+export const fetchPlaylist = async (nombre, actividad, hora, method, id) => {
   let endpoint;
   if (method == "POST") {
     endpoint = `${API_URL}/playlists`
@@ -41,8 +41,23 @@ export const rollPlaylist = async (nombre, actividad, hora, method, id) => {
   }
 };
 
+export const deletePlaylist = async (id) => {
+  try {
+    const response = await fetch(`${API_URL}/playlists/${id}`, {
+      method: "DELETE"
+    })
+    if (!response.ok) {
+      throw new Error(`Error HTTP ${response.status}: ${response.statusText}`);
+    }
+  } catch (error) {
+    console.error("Error al consultar /playlists:", error);
+    throw error;
+  }
+}
+
+
 export const fetchActividades = () => apiGet("/actividades");
 export const fetchHoras = () => apiGet("/horas");
 export const fetchPlaylists = () => apiGet("/playlists");
-export const createPlaylist = (nombre, actividad, hora) => rollPlaylist(nombre, actividad, hora, "POST");
-export const rerollPlaylist = (nombre, actividad, hora, id) => rollPlaylist(nombre, actividad, hora, "PUT", id);
+export const createPlaylist = (nombre, actividad, hora) => fetchPlaylist(nombre, actividad, hora, "POST");
+export const rerollPlaylist = (nombre, actividad, hora, id) => fetchPlaylist(nombre, actividad, hora, "PUT", id);

@@ -1,4 +1,4 @@
-import { createPlaylist, fetchActividades, fetchHoras, rerollPlaylist } from "./fetch.js";
+import { createPlaylist, deletePlaylist, fetchActividades, fetchHoras, rerollPlaylist } from "./fetch.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   const actividadContainer = document.getElementById("actividad");
@@ -6,6 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const btnConfirmar = document.getElementById("btnConfirmar");
   const btnReroll = document.getElementById("btnReroll");
   const btnEliminar = document.getElementById("btnEliminar");
+  const nombreInput = document.getElementById("nombrePlaylist");
   const listaCanciones = document.getElementById("listaCanciones");
   const playlistTitulo = document.querySelector(".playlist-gen h2");
   let playlistGenerada = null;
@@ -75,6 +76,17 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  function setInputsBloqueados(bloqueado) {
+    nombreInput.disabled = bloqueado;
+    btnConfirmar.disabled = bloqueado;
+    actividadContainer.querySelectorAll(".pill-btn").forEach(b => {
+      b.disabled = bloqueado;
+    });
+    horaContainer.querySelectorAll(".pill-btn").forEach(b => {
+      b.disabled = bloqueado;
+    });
+  }
+
   function renderPlaylist(playlist) {
     listaCanciones.innerHTML = "";
 
@@ -82,6 +94,7 @@ document.addEventListener("DOMContentLoaded", () => {
       playlistTitulo.textContent = "Playlist";
       btnReroll.hidden = true;
       btnEliminar.hidden = true;
+      setInputsBloqueados(false);
       const li = document.createElement("li");
       li.classList.add("element-1");
       li.textContent = "Seleccioná una actividad y un horario para descubrir música.";
@@ -92,6 +105,7 @@ document.addEventListener("DOMContentLoaded", () => {
     playlistTitulo.textContent = playlist.nombre || "Playlist";
     btnReroll.hidden = false;
     btnEliminar.hidden = false;
+    setInputsBloqueados(true);
 
     if (!Array.isArray(playlist.canciones) || playlist.canciones.length === 0) {
       const li = document.createElement("li");
@@ -109,16 +123,14 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   btnConfirmar.addEventListener("click", async () => {
-    const nombre = document.getElementById("nombrePlaylist").value.trim();
+    const nombre = nombreInput.value.trim();
     if (!seleccion.hora || !seleccion.actividad || !nombre) {
       alert("Elige un nombre, actividad y hora para tu playlist");
       return;
     }
     try {
       const { playlist } = await createPlaylist(nombre, seleccion.actividad, seleccion.hora);
-      console.log("Respuesta createPlaylist:", playlist);
       playlistGenerada = playlist;
-      console.log(playlistGenerada.id)
       renderPlaylist(playlistGenerada);
     } catch (error) {
       console.error("Error al crear la playlist:", error);
@@ -131,7 +143,7 @@ document.addEventListener("DOMContentLoaded", () => {
   })
 
   btnReroll.addEventListener("click", async () => {
-    const nombre = document.getElementById("nombrePlaylist").value.trim();
+    const nombre = nombreInput.value.trim();
     try {
       const { playlist } = await rerollPlaylist(nombre, seleccion.actividad, seleccion.hora, playlistGenerada.id);
       playlistGenerada = playlist
@@ -144,5 +156,30 @@ document.addEventListener("DOMContentLoaded", () => {
       li.textContent = "Error al generar la playlist. Revisá la consola para más detalles.";
       listaCanciones.appendChild(li);
     }
-  })
+  });
+
+  btnEliminar.addEventListener("click", async () => {
+    if (!playlistGenerada?.id) return;
+
+    try {
+      await deletePlaylist(playlistGenerada.id);
+      playlistGenerada = null;
+      renderPlaylist(null);
+
+      nombreInput.value = "";
+      actividadContainer.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+      horaContainer.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+      delete actividadContainer.dataset.selectedId;
+      delete horaContainer.dataset.selectedId;
+      seleccion.actividad = null;
+      seleccion.hora = null;
+    } catch (error) {
+      console.error("Error al eliminar la playlist:", error);
+      listaCanciones.innerHTML = "";
+      const li = document.createElement("li");
+      li.classList.add("element-1");
+      li.textContent = "Error al eliminar la playlist. Revisá la consola para más detalles.";
+      listaCanciones.appendChild(li);
+    }
+  });
 })
