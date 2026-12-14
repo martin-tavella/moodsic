@@ -118,6 +118,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     playlist.canciones.forEach(cancion => {
       const li = document.createElement("li");
+      const portada = document.createElement("img");
+      portada.classList.add("cancion-portada");
+      portada.style.backgroundColor = "black"
+      portada.src = cancion.portada_url || "./assets/default_cover.png";
+      li.appendChild(portada)
+      li.classList.add("cancion-fila");
       li.classList.add("cancion-fila");
       li.appendChild(crearTextoCancion(cancion));
       const botonPlay = crearBotonPlay(cancion);

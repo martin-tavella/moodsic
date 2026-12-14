@@ -41,9 +41,12 @@ async function cargarPlaylists() {
                 playlist.canciones.forEach(cancion => {
 
                     const infoCancion = document.createElement("p");
+                    const portada = document.createElement("img");
+                    portada.classList.add("cancion-portada");
+                    portada.src = cancion.portada_url || "./assets/default_cover.png";
+                    infoCancion.appendChild(portada)
                     infoCancion.classList.add("cancion-fila");
                     infoCancion.appendChild(crearTextoCancion(cancion));
-
                     const botonPlay = crearBotonPlay(cancion);
                     if (botonPlay) infoCancion.appendChild(botonPlay);
 
