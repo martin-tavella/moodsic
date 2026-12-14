@@ -1,88 +1,97 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Moodsic</title>
-    <link rel="stylesheet" href="./styles/index.css">
-    <link rel="stylesheet" href="./styles/reproductor.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-</head>
-<body>
-    <header>
-        <nav class="navbar">
-
-                <img class="nav-img" src="./assets/logo_moodsic.png">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Moodsic</title>
+        <link rel="stylesheet" href="./styles/index.css" />
+        <link rel="stylesheet" href="./styles/reproductor.css" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            rel="apple-touch-icon"
+            sizes="180x180"
+            href="./assets/apple-touch-icon.png"
+        />
+        <link
+            rel="icon"
+            type="image/png"
+            sizes="32x32"
+            href="./assets/favicon-32x32.png"
+        />
+        <link
+            rel="icon"
+            type="image/png"
+            sizes="16x16"
+            href="./assets/favicon-16x16.png"
+        />
+        <link rel="manifest" href="./assets/site.webmanifest" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+            rel="stylesheet"
+        />
+    </head>
+    <body>
+        <header>
+            <nav class="navbar">
+                <img class="nav-img" src="./assets/logo_moodsic.png" />
                 <div class="nav-links">
-                <a href="index.html">Inicio</a>
-                <a href="generar.html">Generar</a>
-                <a href="playlist.html">Playlist</a>
+                    <a href="index.html">Inicio</a>
+                    <a href="generar.html">Generar</a>
+                    <a href="playlist.html">Playlist</a>
                 </div>
+            </nav>
+        </header>
+        <br /><br />
 
-        </nav>
-    </header>
-<br><br>
-
-    <div class="bienvenida">
-    <h1 class="resaltar">Bienvenido a Moodsic</h1>
-    <p class="resal">Descubre música según tu estado de ánimo y contexto.</p>
-    </div>  
-
-    <div class="descripcion">
-        <h2 class="desc">
-            ¿Como funciona?
-        </h2>
-        <p class="desc">
-            Elegimos las mejores canciones para tu momento.
-            Esto lo hacemos en base a dos parametros clave que tienen todas las canciones:
-            <b>valence</b> y
-            <b>bpm (Beats por minuto)</b> Utilizamos estos dos para filtrar canciones
-            de nuestra base de datos y asegurarnos de darte las mejores canciones
-            para cada momento de tu dia, sin importar que estés haciendo.
-        </p>
-    </div>
-<br><br>
-
-    <div class="ejemplos">
-
-        <h2>Ejemplos de playlists generadas</h2>
-
-        <div id="contenedorPlaylists" class="playlists-container">
-
+        <div class="bienvenida">
+            <h1 class="resaltar">Bienvenido a Moodsic</h1>
+            <p class="resal">
+                Descubre música según tu estado de ánimo y contexto.
+            </p>
         </div>
 
-    </div>
+        <div class="descripcion">
+            <h2 class="desc">¿Como funciona?</h2>
+            <p class="desc">
+                Elegimos las mejores canciones para tu momento. Esto lo hacemos
+                en base a dos parametros clave que tienen todas las canciones:
+                <b>valence</b> y <b>bpm (Beats por minuto)</b> Utilizamos estos
+                dos para filtrar canciones de nuestra base de datos y
+                asegurarnos de darte las mejores canciones para cada momento de
+                tu dia, sin importar que estés haciendo.
+            </p>
+        </div>
+        <br /><br />
 
+        <div class="ejemplos">
+            <h2>Ejemplos de playlists generadas</h2>
 
-
-
-
-    <footer>
-        <div>
-        <h2>Contacto</h2>
-        <form action="https://formspree.io/f/xjyrbgvv" method="POST">
-
-            <label for="nombre">Nombre:</label>
-            <input type="text" id="nombre" name="nombre" required>
-            <br><br>
-
-            <label for="email">Correo electrónico:</label>
-            <input type="email" id="email" name="email" required>
-            <br><br>
-
-            <label for="mensaje">Mensaje:</label>
-            <textarea id="mensaje" name="mensaje" required></textarea>
-            <br><br>
-
-            <button type="submit" class="submit-button">Enviar</button>
-
-        </form>
+            <div id="contenedorPlaylists" class="playlists-container"></div>
         </div>
 
-        <img class="footer-img" src="./assets/logo_moodsic.png">
-    </footer>
-<script type="module" src="./scripts/index.js"></script>
-</body>
+        <footer>
+            <div>
+                <h2>Contacto</h2>
+                <form action="https://formspree.io/f/xjyrbgvv" method="POST">
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" id="nombre" name="nombre" required />
+                    <br /><br />
+
+                    <label for="email">Correo electrónico:</label>
+                    <input type="email" id="email" name="email" required />
+                    <br /><br />
+
+                    <label for="mensaje">Mensaje:</label>
+                    <textarea id="mensaje" name="mensaje" required></textarea>
+                    <br /><br />
+
+                    <button type="submit" class="submit-button">Enviar</button>
+                </form>
+            </div>
+
+            <img class="footer-img" src="./assets/logo_moodsic.png" />
+        </footer>
+        <script type="module" src="./scripts/index.js"></script>
+    </body>
 </html>
