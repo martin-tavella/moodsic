@@ -12,7 +12,7 @@ async function cargarPlaylists() {
         if (playlists.length === 0) {
 
             const tarjeta = document.createElement("div");
-            tarjeta.classList.add("tarjeta");
+            tarjeta.classList.add("playlist-card");
 
             const noPlaylistsMsg = document.createElement("p");
             noPlaylistsMsg.textContent = "No hay playlists disponibles.";
@@ -26,17 +26,13 @@ async function cargarPlaylists() {
         playlists.slice(0, 3).forEach(playlist => {
 
             const tarjeta = document.createElement("div");
-            tarjeta.classList.add("tarjeta", "playlist-card");
+            tarjeta.classList.add("playlist-card");
 
             const titulo = document.createElement("h3");
             titulo.classList.add("playlist-titulo");
             titulo.textContent = playlist.playlist_nombre;
 
-            tarjeta.appendChild(titulo);
-
-            const separador = document.createElement("hr");
-            separador.classList.add("playlist-separador");
-            tarjeta.appendChild(separador);
+            tarjeta.appendChild(titulo)
 
             if (Array.isArray(playlist.canciones)) {
 
@@ -46,7 +42,7 @@ async function cargarPlaylists() {
                     infoCancion.classList.add("playlist-cancion");
 
                     infoCancion.innerHTML =
-                        `${cancion.titulo} - <strong class="artista">${cancion.artista}</strong> - ${cancion.duracion_seg}s - género: ${cancion.genero}`;
+                        `${cancion.titulo} - ${cancion.artista} - ${cancion.duracion_seg}s - género: ${cancion.genero}`;
 
                     tarjeta.appendChild(infoCancion);
                 });
