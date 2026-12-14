@@ -69,7 +69,11 @@ CREATE TABLE public.cancion (
     bpm integer NOT NULL,
     duracion_seg integer NOT NULL,
     valence double precision NOT NULL,
-    genero character varying(80) NOT NULL
+    genero character varying(80) NOT NULL,
+    deezer_id bigint,
+    portada_url text,
+    preview_url text,
+    deezer_sync_at timestamp with time zone
 );
 
 
