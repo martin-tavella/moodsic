@@ -1,4 +1,5 @@
 import { createPlaylist, deletePlaylist, fetchActividades, fetchHoras, rerollPlaylist } from "./fetch.js";
+import { crearBotonPlay, crearTextoCancion } from "./reproductor.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   const actividadContainer = document.getElementById("actividad");
@@ -117,7 +118,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     playlist.canciones.forEach(cancion => {
       const li = document.createElement("li");
-      li.textContent = `${cancion.titulo} - ${cancion.artista} - ${cancion.duracion_seg}s - género: ${cancion.genero}`;
+      li.classList.add("cancion-fila");
+      li.appendChild(crearTextoCancion(cancion));
+      const botonPlay = crearBotonPlay(cancion);
+      if (botonPlay) li.appendChild(botonPlay);
       listaCanciones.appendChild(li);
     });
   }

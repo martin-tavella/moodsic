@@ -206,3 +206,8 @@
     color: #0d0a1a;
     font-weight: bold;
 }
+/* El fondo de la lista es violeta: el botón de play va oscuro */
+.playlist-gen .btn-play {
+    background-color: #0B0B1F;
+    color: #A78BFA;
+}
