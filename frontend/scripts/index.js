@@ -26,14 +26,16 @@ async function cargarPlaylists() {
         playlists.slice(0, 3).forEach(playlist => {
 
             const tarjeta = document.createElement("div");
-            tarjeta.classList.add("tarjeta");
+            tarjeta.classList.add("tarjeta", "playlist-card");
 
             const titulo = document.createElement("h3");
-            titulo.textContent = playlist.nombre;
+            titulo.classList.add("playlist-titulo");
+            titulo.textContent = playlist.playlist_nombre;
 
             tarjeta.appendChild(titulo);
 
             const separador = document.createElement("hr");
+            separador.classList.add("playlist-separador");
             tarjeta.appendChild(separador);
 
             if (Array.isArray(playlist.canciones)) {
@@ -41,9 +43,10 @@ async function cargarPlaylists() {
                 playlist.canciones.forEach(cancion => {
 
                     const infoCancion = document.createElement("p");
+                    infoCancion.classList.add("playlist-cancion");
 
-                    infoCancion.textContent =
-                        `${cancion.titulo} - ${cancion.artista} - duración ${cancion.duracion} - género: ${cancion.genero}`;
+                    infoCancion.innerHTML =
+                        `${cancion.titulo} - <strong class="artista">${cancion.artista}</strong> - ${cancion.duracion_seg}s - género: ${cancion.genero}`;
 
                     tarjeta.appendChild(infoCancion);
                 });

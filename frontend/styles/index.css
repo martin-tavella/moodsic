@@ -90,20 +90,41 @@ body {
 }
 
 .tarjeta {
-    border: 3px solid #A78BFA;
-    border-radius: 3px;
-    padding: 20px;
+    border: 2px solid #A78BFA;
+    border-radius: 12px;
+    padding: 25px;
     min-height: 130px;
 }
 
-.tarjeta h3 {
-    font-size: 19px;
+.playlist-card {
+    background-color: #100d27;
+}
+
+.playlist-titulo {
+    color: #C4B5FD;
+    font-size: 23px;
+    text-align: center;
     margin-bottom: 15px;
 }
 
-.tarjeta p {
-    font-size: 15px;
-    margin-bottom: 10px;
+.playlist-separador {
+    border: 2px solid #A78BFA;
+    border-top: 1px solid #A78BFA;
+    margin-bottom: 15px;
+}
+
+.playlist-cancion {
+    color: #fdfdfd;
+    font-size: 18px;
+    line-height: 1.5;
+    padding-bottom: 5px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #A78BFA;
+}
+
+.artista {
+    color: white;
+    font-weight: bold;
 }
 
 footer {
