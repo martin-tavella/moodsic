@@ -10,10 +10,15 @@ const PLAYLISTS_QUERIES = {
         p.id AS playlist_id,
         p.nombre AS playlist_nombre,
         p.fecha_creacion,
+        c.id AS cancion_id,
         c.titulo,
         c.artista,
         c.duracion_seg,
-        c.genero
+        c.genero,
+        c.deezer_id,
+        c.portada_url,
+        c.preview_url,
+        c.deezer_sync_at
       FROM random_playlists p
       JOIN playlist_cancion pc ON pc.playlist_id = p.id
       JOIN cancion c ON c.id = pc.cancion_id;
@@ -101,7 +106,10 @@ const PLAYLISTS_QUERIES = {
         SELECT id AS playlist_id FROM playlist_actualizada;
     `,
   GET_BY_ID: `
-  SELECT c.titulo, c.artista, c.genero, c.duracion_seg, p.nombre from cancion c
+  SELECT c.id AS cancion_id, c.titulo, c.artista, c.genero, c.duracion_seg,
+         c.deezer_id, c.portada_url, c.preview_url, c.deezer_sync_at,
+         p.nombre
+  FROM cancion c
   JOIN playlist_cancion pc on pc.cancion_id = c.id
   JOIN playlist p on p.id = pc.playlist_id
   WHERE p.id = $1;
@@ -116,6 +124,11 @@ const PLAYLISTS_QUERIES = {
       WHERE id = $1
         AND (SELECT COUNT(*) FROM borrar_canciones) >= 0
       RETURNING id;
+  `,
+  UPDATE_DEEZER: `
+  UPDATE cancion
+  SET deezer_id = $2, portada_url = $3, preview_url = $4, deezer_sync_at = NOW()
+  WHERE id = $1;
   `
 };
 
