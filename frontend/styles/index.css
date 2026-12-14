@@ -137,6 +137,11 @@ body {
     border-radius: 6px;
 }
 
+.playlist-cancion {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
 
 footer {
     border-top: 3px solid #A78BFA;

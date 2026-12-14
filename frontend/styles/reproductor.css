@@ -1,0 +1,50 @@
+/* Botón de play por canción */
+.btn-play {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    margin-left: auto;
+    border: none;
+    border-radius: 50%;
+    background-color: #A78BFA;
+    color: #0B0B1F;
+    cursor: pointer;
+    vertical-align: middle;
+    transition: transform 0.15s, background-color 0.15s;
+}
+
+.btn-play:hover {
+    transform: scale(1.1);
+}
+
+/* Fila de canción: [portada] [texto que se corta con …] [play a la derecha] */
+.cancion-fila {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.cancion-portada {
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+.cancion-texto {
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Sin esto, las tarjetas se estiran para que entre el texto en vez de cortarlo */
+.playlist-card {
+    min-width: 0;
+}

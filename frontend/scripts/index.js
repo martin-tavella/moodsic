@@ -1,5 +1,6 @@
 
 import { fetchPlaylists } from "./fetch.js";
+import { crearBotonPlay, crearTextoCancion } from "./reproductor.js";
 
 const contenedorPlaylists = document.getElementById("contenedorPlaylists");
 
@@ -39,10 +40,17 @@ async function cargarPlaylists() {
                 playlist.canciones.forEach(cancion => {
 
                     const infoCancion = document.createElement("p");
-                    infoCancion.classList.add("playlist-cancion");
+                    infoCancion.classList.add("playlist-cancion", "cancion-fila");
 
-                    infoCancion.innerHTML =
-                        `${cancion.titulo} - ${cancion.artista} - ${cancion.duracion_seg}s - género: ${cancion.genero}`;
+                    const portada = document.createElement("img");
+                    portada.classList.add("cancion-portada");
+                    portada.src = cancion.portada_url || "./assets/default_cover.png";
+                    portada.alt = "";
+
+                    infoCancion.append(portada, crearTextoCancion(cancion));
+
+                    const botonPlay = crearBotonPlay(cancion);
+                    if (botonPlay) infoCancion.appendChild(botonPlay);
 
                     tarjeta.appendChild(infoCancion);
                 });
