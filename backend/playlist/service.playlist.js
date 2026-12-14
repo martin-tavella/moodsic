@@ -4,9 +4,10 @@ import QUERIES from "../db/queries/playlistsQueries.js"
 export const getDeezerDetail = async ({ deezer_id, artista, titulo }) => {
   try {
 
+    const artistaPrincipal = artista.split(";")[0];
     const url = deezer_id
       ? `https://api.deezer.com/track/${deezer_id}`
-      : `https://api.deezer.com/search?q=${encodeURIComponent(`artist:"${artista}" track:"${titulo}"`)}&limit=1`;
+      : `https://api.deezer.com/search?q=${encodeURIComponent(`${artistaPrincipal} ${titulo}`)}&limit=1`;
 
     const response = await fetch(url);
     if (!response.ok) return null;

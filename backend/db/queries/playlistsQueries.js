@@ -49,8 +49,8 @@ const PLAYLISTS_QUERIES = {
           SELECT c.id
           FROM cancion c
           CROSS JOIN params p
-          WHERE c.valence BETWEEN p.valence_calc - 0.15 AND
-          p.valence_calc + 0.15
+          WHERE c.valence BETWEEN p.valence_calc - 0.03 AND
+          p.valence_calc + 0.03
             AND c.bpm BETWEEN p.bpm_cal - 10 AND p.bpm_cal + 10
             AND c.genero NOT IN ('kids', 'children', 'sleep')
           ORDER BY RANDOM()
@@ -94,8 +94,8 @@ const PLAYLISTS_QUERIES = {
             SELECT c.id
             FROM cancion c
       	CROSS JOIN params p
-      	WHERE c.valence BETWEEN p.valence_calc - 0.15 AND
-            p.valence_calc + 0.15
+      	WHERE c.valence BETWEEN p.valence_calc - 0.03 AND
+            p.valence_calc + 0.03
       	  AND c.bpm BETWEEN p.bpm_cal - 10 AND p.bpm_cal + 10
               AND c.genero NOT IN ('kids', 'children', 'sleep')
             ORDER BY RANDOM()
