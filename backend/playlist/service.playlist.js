@@ -1,6 +1,32 @@
 import pool from "../db/pool.js";
 import QUERIES from "../db/queries/playlistsQueries.js"
 
+export const getDeezerDetail = async (artista, titulo) => {
+  try {
+    const query = encodeURIComponent(`artist:"${artista}" track:"${titulo}"`);
+    const response = await fetch(`https://api.deezer.com/search?q=${query}&limit=1`);
+
+    if (!response.ok) {
+      return { sample: null, portada: null };
+    }
+
+    const data = await response.json();
+    const track = data?.data?.[0];
+
+    if (!track) {
+      return { sample: null, portada: null };
+    }
+
+    return {
+      sample: track.preview || null,
+      portada: track.album?.cover_medium || track.album?.cover || null,
+    };
+  } catch (error) {
+    console.error("Error al consultar Deezer:", error);
+    return { sample: null, portada: null };
+  }
+};
+
 export const getPlaylistById = async (id) => {
   const { rows } = await pool.query(QUERIES.GET_BY_ID, [id]);
 
@@ -8,7 +34,12 @@ export const getPlaylistById = async (id) => {
     return res.status(404).json({ error: "Playlist no encontrada" });
   };
   const nombre = rows[0].nombre;
-  const canciones = rows.map(({ nombre, ...cancion }) => cancion);
+  const canciones = await Promise.all(
+    rows.map(async ({ nombre, ...cancion }) => {
+      const deezer = await getDeezerDetail(cancion.artista, cancion.titulo);
+      return { ...cancion, ...deezer };
+    })
+  );
 
   return { id, nombre, canciones }
 }
