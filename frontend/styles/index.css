@@ -83,49 +83,60 @@ body {
     margin-bottom: 25px;
 }
 
-#contenedorPlaylists {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
+.playlist-titulo{
+    font-size: 30px;
+    margin-bottom: 5px;
+    padding-bottom: 5px;
+    padding-left: 10px;
+    font-weight: bold;
 }
 
-.tarjeta {
-    border: 2px solid #A78BFA;
-    border-radius: 12px;
-    padding: 25px;
-    min-height: 130px;
+.playlist-texto{
+    font-size: 20px;
+    margin-bottom: 25px;
+    padding-left: 10px;
+
+}
+
+.playlists-container {
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+    width: 100%;
+    margin: 40px auto;
 }
 
 .playlist-card {
-    background-color: #100d27;
+    background-color: #17172F;
+    border: 5px solid #A78BFA;
+    border-radius: 12px;
+    padding: 25px;
+    min-height: 380px;
+
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
 }
 
-.playlist-titulo {
+.playlist-card h3 {
     color: #C4B5FD;
     font-size: 23px;
-    text-align: center;
-    margin-bottom: 15px;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #45416A;
 }
 
-.playlist-separador {
-    border: 2px solid #A78BFA;
-    border-top: 1px solid #A78BFA;
-    margin-bottom: 15px;
-}
-
-.playlist-cancion {
-    color: #fdfdfd;
-    font-size: 18px;
-    line-height: 1.5;
-    padding-bottom: 5px;
-    margin-bottom: 12px;
-    border-bottom: 1px solid #A78BFA;
-}
-
-.artista {
-    color: white;
+.playlist-card p {
+    background-color: #22223F;
+    color: #e4d8d8;
     font-weight: bold;
+    font-size: 15px;
+    padding: 12px 10px;
+    margin-bottom: 10px;
+    border-radius: 6px;
 }
+
 
 footer {
     border-top: 3px solid #A78BFA;
