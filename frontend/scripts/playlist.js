@@ -1,0 +1,71 @@
+
+import { fetchPlaylists } from "./fetch.js";
+
+const contenedorPlaylists = document.getElementById("contenedorPlaylists");
+
+async function cargarPlaylists() {
+    try {
+        const playlists = await fetchPlaylists();
+
+        console.log("Playlists:", playlists);
+
+        contenedorPlaylists.innerHTML = "";
+
+        if (!Array.isArray(playlists) || playlists.length === 0) {
+
+            const tarjeta = document.createElement("div");
+            tarjeta.classList.add("playlist-card");
+
+            const mensaje = document.createElement("p");
+            mensaje.textContent = "No hay playlists disponibles.";
+
+            tarjeta.appendChild(mensaje);
+            contenedorPlaylists.appendChild(tarjeta);
+
+            return;
+        }
+
+        playlists.forEach(playlist => {
+
+            const tarjeta = document.createElement("div");
+            tarjeta.classList.add("playlist-card");
+
+            const titulo = document.createElement("h3");
+            titulo.textContent = playlist.playlist_nombre;
+
+            tarjeta.appendChild(titulo);
+
+            if (Array.isArray(playlist.canciones) && playlist.canciones.length > 0) {
+
+                playlist.canciones.forEach(cancion => {
+
+                    const infoCancion = document.createElement("p");
+
+                    infoCancion.innerHTML = `
+                        ${cancion.titulo} -
+                        ${cancion.artista} -
+                        ${cancion.duracion_seg}s -
+                        Género: ${cancion.genero}
+                    `;
+
+                    tarjeta.appendChild(infoCancion);
+                });
+
+            } else {
+
+                const mensaje = document.createElement("p");
+                mensaje.textContent = "No hay canciones disponibles.";
+
+                tarjeta.appendChild(mensaje);
+            }
+
+            contenedorPlaylists.appendChild(tarjeta);
+
+        });
+
+    } catch (error) {
+        console.error("Error al cargar las playlists:", error);
+    }
+}
+
+cargarPlaylists();
