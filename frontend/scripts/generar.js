@@ -10,6 +10,18 @@ document.addEventListener("DOMContentLoaded", () => {
   const nombreInput = document.getElementById("nombrePlaylist");
   const listaCanciones = document.getElementById("listaCanciones");
   const playlistTitulo = document.querySelector(".playlist-gen h2");
+  const VALENCE_MODOS = [
+    { valor: 0.05, nombre: "Preciso" },
+    { valor: 0.09, nombre: "Variado" },
+    { valor: 0.15, nombre: "Experimental" }
+  ];
+  const precisionSlider = document.getElementById("precisionSlider");
+  const precisionLabel = document.getElementById("precisionLabel");
+  const actualizarPrecision = () => {
+    precisionLabel.textContent = VALENCE_MODOS[Number(precisionSlider.value)].nombre;
+  };
+  precisionSlider.addEventListener("input", actualizarPrecision);
+  precisionSlider.addEventListener("change", actualizarPrecision);
   let playlistGenerada = null;
 
   const seleccion = {
@@ -80,6 +92,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function setInputsBloqueados(bloqueado) {
     nombreInput.disabled = bloqueado;
     btnConfirmar.disabled = bloqueado;
+    precisionSlider.disabled = bloqueado;
     actividadContainer.querySelectorAll(".pill-btn").forEach(b => {
       b.disabled = bloqueado;
     });
@@ -139,7 +152,8 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
     try {
-      const { playlist } = await createPlaylist(nombre, seleccion.actividad, seleccion.hora);
+      const valenceRange = VALENCE_MODOS[Number(precisionSlider.value)]?.valor ?? 0.05;
+      const { playlist } = await createPlaylist(nombre, seleccion.actividad, seleccion.hora, valenceRange);
       playlistGenerada = playlist;
       renderPlaylist(playlistGenerada);
     } catch (error) {
@@ -155,7 +169,8 @@ document.addEventListener("DOMContentLoaded", () => {
   btnReroll.addEventListener("click", async () => {
     const nombre = nombreInput.value.trim();
     try {
-      const { playlist } = await rerollPlaylist(nombre, seleccion.actividad, seleccion.hora, playlistGenerada.id);
+      const valenceRange = VALENCE_MODOS[Number(precisionSlider.value)]?.valor ?? 0.05;
+      const { playlist } = await rerollPlaylist(nombre, seleccion.actividad, seleccion.hora, playlistGenerada.id, valenceRange);
       playlistGenerada = playlist
       renderPlaylist(playlistGenerada);
     } catch (error) {
@@ -177,6 +192,8 @@ document.addEventListener("DOMContentLoaded", () => {
       renderPlaylist(null);
 
       nombreInput.value = "";
+      precisionSlider.value = "0";
+      precisionLabel.textContent = VALENCE_MODOS[0].nombre;
       actividadContainer.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
       horaContainer.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
       delete actividadContainer.dataset.selectedId;

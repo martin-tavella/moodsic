@@ -16,10 +16,10 @@
 
 .filtrar-cancion {
     display: flex;
-    border: 3px solid #A78BFA;
-    flex-wrap: wrap;
-    justify-content: space-around;
+    flex-direction: column;
     align-items: center;
+    gap: 24px;
+    border: 3px solid #A78BFA;
 
     width: 90%;
     max-width: 1100px;
@@ -32,8 +32,11 @@
 .filtro {
     display: flex;
     flex-direction: column;
+    align-items: center;
+    text-align: center;
     gap: 12px;
-    width: 40%;
+    width: 100%;
+    max-width: 650px;
 }
 
 .filtro label {
@@ -51,6 +54,9 @@
 }
 
 .filtro input[type="text"] {
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
     padding: 12px 16px;
     border: 1px solid #9d7bff;
     border-radius: 8px;
@@ -73,7 +79,7 @@
 
 #btnConfirmar{
     padding: 13px;
-    margin-top: 40px;
+    margin-top: 10px;
     background-color: #A78BFA;
     color: #e4d8d8;
 
@@ -155,6 +161,7 @@
 }
 
 .filtro input[type="text"]:disabled,
+.filtro input[type="range"]:disabled,
 .pill-btn:disabled,
 #btnConfirmar:disabled {
     opacity: 0.5;
@@ -179,9 +186,62 @@
     font-weight: bold;
 }
 
+.filtro input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    max-width: 420px;
+    height: 6px;
+    border-radius: 999px;
+    background: #A78BFA;
+    accent-color: #A78BFA;
+    cursor: pointer;
+}
+
+.filtro input[type="range"]::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 999px;
+    background: #A78BFA;
+}
+
+.filtro input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    margin-top: -6px;
+    border-radius: 50%;
+    background: #A78BFA;
+    border: 2px solid #0B0B1F;
+    cursor: pointer;
+}
+
+.filtro input[type="range"]::-moz-range-track {
+    height: 6px;
+    border-radius: 999px;
+    background: #A78BFA;
+}
+
+.filtro input[type="range"]::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #A78BFA;
+    border: 2px solid #0B0B1F;
+    cursor: pointer;
+}
+
+.precision-label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #A78BFA;
+    text-align: center;
+}
+
 .pills-container {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 10px;
     margin-top: 8px;
 }
