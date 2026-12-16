@@ -30,6 +30,11 @@ Vista con una playlist generada, portadas y reproductor de samples de Deezer, ju
 
 ## Frontend
 
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Nginx](https://img.shields.io/badge/Nginx-009639?style=for-the-badge&logo=nginx&logoColor=white)
+
 - **Tecnologías**: HTML, CSS y JavaScript vanilla (ES Modules).
 - **Servidor / Despliegue**: `nginx:alpine` exponiendo el puerto **8080** (`8080:80`).
 
@@ -70,6 +75,11 @@ frontend/
 ---
 
 ## Backend
+
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/pg_/_PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![Deezer](https://img.shields.io/badge/Deezer_API-A238FF?style=for-the-badge&logo=deezer&logoColor=white)
 
 - **Tecnologías**: Node.js (ES Modules), Express, `pg` (cliente PostgreSQL), `cors` y la **API pública de Deezer**.
 - **Puerto**: **6767**.
@@ -131,6 +141,8 @@ backend/
 ---
 
 ## Base de datos
+
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL_16-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
 
 - **Motor**: **PostgreSQL** (versión 16).
 - **Archivos de inicialización**:
@@ -205,6 +217,8 @@ erDiagram
 ---
 
 ## Despliegue con Docker
+
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 
 El proyecto está completamente dockerizado y cuenta con archivos `docker-compose.yml` independientes para **frontend** (`frontend/docker-compose.yml`) y **backend + base de datos** (`backend/docker-compose.yml`), además de un `docker-compose.yml` general en la raíz que los incluye a ambos.
 
