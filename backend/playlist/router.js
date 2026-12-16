@@ -38,10 +38,6 @@ router.post("/", async (req, res) => {
 router.put("/:id", async (req, res) => {
   const { actividad, hora, valenceRange } = req.body;
   const id = req.params.id;
-  if (nombre.length >= 50 || !nombre.trim()) {
-    res.status(400).json({ error: "El nombre debe ser menor a 50 caracteres." })
-    return
-  }
   const playlistId = await rerollPlaylist(actividad, hora, id, valenceRange);
   if (!playlistId) {
       res.status(400).json({ message: "No se ha podido rerollear la playlist." })
