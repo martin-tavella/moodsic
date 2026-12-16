@@ -91,13 +91,6 @@ body {
     font-weight: bold;
 }
 
-.playlist-texto{
-    font-size: 20px;
-    margin-bottom: 25px;
-    padding-left: 10px;
-
-}
-
 .playlists-container {
     display: flex;
     flex-direction: row;
@@ -135,12 +128,6 @@ body {
     padding: 12px 10px;
     margin-bottom: 10px;
     border-radius: 6px;
-}
-
-.playlist-cancion {
-    display: flex;
-    align-items: center;
-    gap: 5px;
 }
 
 footer {

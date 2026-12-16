@@ -1,19 +1,9 @@
 @import "index.css";
-@import url("./generar.css");
-
-.playlist-titulo{
-    font-size: 30px;
-    margin-bottom: 5px;
-    padding-bottom: 5px;
-    padding-left: 10px;
-    font-weight: bold;
-}
 
 .playlist-texto{
     font-size: 20px;
     margin-bottom: 25px;
     padding-left: 10px;
-
 }
 
 .playlists-container {
@@ -22,34 +12,5 @@
     gap: 30px;
     width: 100%;
     margin: 40px auto;
-}
-
-.playlist-card {
-    background-color: #17172F;
-    border: 5px solid #A78BFA;
-    border-radius: 12px;
-    padding: 25px;
-    min-height: 380px;
-
-    display: flex;
-    flex-direction: column;
-}
-
-.playlist-card h3 {
-    color: #C4B5FD;
-    font-size: 23px;
-    margin-bottom: 25px;
-    padding-bottom: 15px;
-    border-bottom: 2px solid #45416A;
-}
-
-.playlist-card p {
-    background-color: #22223F;
-    color: #e4d8d8;
-    font-weight: bold;
-    font-size: 15px;
-    padding: 12px 10px;
-    margin-bottom: 10px;
-    border-radius: 6px;
 }
 
