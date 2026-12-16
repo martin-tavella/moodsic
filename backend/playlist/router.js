@@ -17,8 +17,8 @@ router.get("/", async (req, res) => {
 });
 
 router.post("/", async (req, res) => {
-  const { actividad, hora, nombre } = req.body;
-  const playlistId = await createPlaylist(actividad, hora, nombre);
+  const { actividad, hora, nombre, valenceRange } = req.body;
+  const playlistId = await createPlaylist(actividad, hora, nombre, valenceRange);
   if (!playlistId) {
     res.status(400).json({ message: "No se ha podido crear la playlist." })
     return
@@ -31,9 +31,9 @@ router.post("/", async (req, res) => {
 })
 
 router.put("/:id", async (req, res) => {
-  const { actividad, hora } = req.body;
+  const { actividad, hora, valenceRange } = req.body;
   const id = req.params.id;
-  const playlistId = await rerollPlaylist(actividad, hora, id);
+  const playlistId = await rerollPlaylist(actividad, hora, id, valenceRange);
   if (!playlistId) {
       res.status(400).json({ message: "No se ha podido rerollear la playlist." })
       return

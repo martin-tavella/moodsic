@@ -57,15 +57,21 @@
     </div>
 
     <div class="filtro">
+        <label>Momento del día:</label>
+        <div id="hora" class="pills-container">
+        </div>
+    </div>
+
+    <div class="filtro">
         <label>Actividad:</label>
         <div id="actividad" class="pills-container">
         </div>
     </div>
 
     <div class="filtro">
-        <label>Momento del día:</label>
-        <div id="hora" class="pills-container">
-        </div>
+        <label for="precisionSlider">Precisión:</label>
+        <input type="range" id="precisionSlider" min="0" max="2" step="1" value="0">
+        <span id="precisionLabel" class="precision-label">Preciso</span>
     </div>
 
     <button type="button" id="btnConfirmar">
