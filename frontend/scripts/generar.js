@@ -145,9 +145,13 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   btnConfirmar.addEventListener("click", async () => {
+    if (nombreInput.value.length >= 50) {
+      alert("El nombre de la playlist tiene que ser menos a 50 caracteres.");
+      return;
+    }
     const nombre = nombreInput.value.trim();
-    if (!seleccion.hora || !seleccion.actividad || !nombre) {
-      alert("Elige un nombre, actividad y hora para tu playlist");
+    if (!seleccion.hora || !seleccion.actividad) {
+      alert("Elige una actividad y hora para tu playlist");
       return;
     }
     try {
