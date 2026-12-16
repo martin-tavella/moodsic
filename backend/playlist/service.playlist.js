@@ -91,18 +91,13 @@ export const getGeneratedPlaylists = async () => {
   return Object.values(playlists);
 };
 
-const clampValence = (v) => {
-  const n = parseFloat(v);
-  return Number.isFinite(n) ? Math.min(0.15, Math.max(0.05, n)) : 0.05;
-};
-
 export const createPlaylist = async (actividad, hora, nombre, valenceRange) => {
-  const results = await pool.query(QUERIES.INSERT_PLAYLIST, [actividad, hora, nombre, clampValence(valenceRange)]);
+  const results = await pool.query(QUERIES.INSERT_PLAYLIST, [actividad, hora, nombre, valenceRange]);
   return results.rows[0]?.playlist_id;
 }
 
 export const rerollPlaylist = async (actividad, hora, id, valenceRange) => {
-  const results = await pool.query(QUERIES.REROLL_PLAYLIST, [id, actividad, hora, clampValence(valenceRange)])
+  const results = await pool.query(QUERIES.REROLL_PLAYLIST, [id, actividad, hora, valenceRange])
   return results.rows[0]?.playlist_id;
 };
 
