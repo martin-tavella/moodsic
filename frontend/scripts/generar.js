@@ -137,7 +137,6 @@ document.addEventListener("DOMContentLoaded", () => {
       portada.src = cancion.portada_url || "./assets/default_cover.png";
       li.appendChild(portada)
       li.classList.add("cancion-fila");
-      li.classList.add("cancion-fila");
       li.appendChild(crearTextoCancion(cancion));
       const botonPlay = crearBotonPlay(cancion);
       if (botonPlay) li.appendChild(botonPlay);
