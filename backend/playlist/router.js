@@ -6,6 +6,7 @@ import { Router } from "express";
 import { getGeneratedPlaylists, createPlaylist, getPlaylistById, rerollPlaylist, deletePlaylist } from "./service.playlist.js"
 const router = Router();
 
+
 //GET /playlists
 router.get("/", async (req, res) => {
   const results = await getGeneratedPlaylists();
@@ -18,9 +19,13 @@ router.get("/", async (req, res) => {
 
 router.post("/", async (req, res) => {
   const { actividad, hora, nombre, valenceRange } = req.body;
+  if (nombre.length >= 50 || !nombre.trim()) {
+    res.status(400).json({ error: "El nombre debe ser menor a 50 caracteres." })
+    return
+  }
   const playlistId = await createPlaylist(actividad, hora, nombre, valenceRange);
   if (!playlistId) {
-    res.status(400).json({ message: "No se ha podido crear la playlist." })
+    res.status(400).json({ error: "No se ha podido crear la playlist." })
     return
   }
   const playlist = await getPlaylistById(playlistId);
