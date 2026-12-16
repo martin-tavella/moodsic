@@ -44,3 +44,54 @@ export function crearBotonPlay(cancion) {
 
     return btn;
 }
+
+export function renderPlaylists(contenedor, playlists, tituloClass = "") {
+    contenedor.innerHTML = "";
+
+    if (!Array.isArray(playlists) || playlists.length === 0) {
+        const tarjeta = document.createElement("div");
+        tarjeta.classList.add("playlist-card");
+
+        const mensaje = document.createElement("p");
+        mensaje.textContent = "No hay playlists disponibles.";
+
+        tarjeta.appendChild(mensaje);
+        contenedor.appendChild(tarjeta);
+        return;
+    }
+
+    playlists.forEach(playlist => {
+        const tarjeta = document.createElement("div");
+        tarjeta.classList.add("playlist-card");
+
+        const titulo = document.createElement("h3");
+        if (tituloClass) titulo.classList.add(tituloClass);
+        titulo.textContent = playlist.playlist_nombre;
+        tarjeta.appendChild(titulo);
+
+        if (Array.isArray(playlist.canciones) && playlist.canciones.length > 0) {
+            playlist.canciones.forEach(cancion => {
+                const infoCancion = document.createElement("p");
+                infoCancion.classList.add("cancion-fila");
+
+                const portada = document.createElement("img");
+                portada.classList.add("cancion-portada");
+                portada.src = cancion.portada_url || "./assets/default_cover.png";
+                portada.alt = "";
+
+                infoCancion.append(portada, crearTextoCancion(cancion));
+
+                const botonPlay = crearBotonPlay(cancion);
+                if (botonPlay) infoCancion.appendChild(botonPlay);
+
+                tarjeta.appendChild(infoCancion);
+            });
+        } else {
+            const mensaje = document.createElement("p");
+            mensaje.textContent = "No hay canciones disponibles.";
+            tarjeta.appendChild(mensaje);
+        }
+
+        contenedor.appendChild(tarjeta);
+    });
+}
